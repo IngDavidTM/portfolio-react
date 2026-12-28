@@ -29,11 +29,8 @@ const translations = {
       },
     },
     menu: {
-      title: 'Navigation',
-      subtitle: 'Explore my portfolio',
       closeAria: 'Close menu',
       ctaLabel: "Let's build something",
-      ready: 'Ready to collaborate?',
     },
     works: {
       title: 'Projects',
@@ -50,6 +47,15 @@ const translations = {
         engineering: 'Engineering',
         platform: 'Cloud & data',
         security: 'Security',
+        biotech: 'Biotechnology',
+      },
+      proof: {
+        ai: "Asoma's engine asks five AI assistants about a brand every week and scores its visibility.",
+        design: 'CASA certifies homes with an engine whose criteria and levels change without touching code.',
+        engineering: 'AliceTrader, built from scratch, loads its data 30% faster after I redesigned how it uses the API.',
+        platform: 'CI/CD pipelines and container deployments with Docker at Prex.',
+        security: 'Two-factor login and sessions with token renewal in a trading platform.',
+        biotech: 'Where I started: at UDLA I automated the analysis of genomic and proteomic data with Python.',
       },
     },
     contact: {
@@ -142,11 +148,8 @@ const translations = {
       },
     },
     menu: {
-      title: 'Navegación',
-      subtitle: 'Explora mi portafolio',
       closeAria: 'Cerrar menú',
       ctaLabel: 'Construyamos algo',
-      ready: '¿Listo para colaborar?',
     },
     works: {
       title: 'Proyectos',
@@ -163,6 +166,15 @@ const translations = {
         engineering: 'Ingeniería',
         platform: 'Cloud y datos',
         security: 'Seguridad',
+        biotech: 'Biotecnología',
+      },
+      proof: {
+        ai: 'El motor de Asoma pregunta cada semana a cinco asistentes de IA por una marca y puntúa su visibilidad.',
+        design: 'CASA certifica viviendas con un motor cuyos criterios y niveles cambian sin tocar código.',
+        engineering: 'AliceTrader, hecha desde cero, carga sus datos un 30% más rápido desde que rediseñé cómo usa la API.',
+        platform: 'Pipelines de CI/CD y despliegues en contenedores con Docker en Prex.',
+        security: 'Doble factor y sesiones con renovación de tokens en una plataforma de trading.',
+        biotech: 'Donde empecé: en la UDLA automaticé con Python el análisis de datos genómicos y proteómicos.',
       },
     },
     contact: {
@@ -255,11 +267,8 @@ const translations = {
       },
     },
     menu: {
-      title: 'Navigation',
-      subtitle: 'Explorez mon portfolio',
       closeAria: 'Fermer le menu',
       ctaLabel: 'Construisons quelque chose',
-      ready: 'Prêt à collaborer\u00a0?',
     },
     works: {
       title: 'Projets',
@@ -276,6 +285,15 @@ const translations = {
         engineering: 'Ingénierie',
         platform: 'Cloud et données',
         security: 'Sécurité',
+        biotech: 'Biotechnologie',
+      },
+      proof: {
+        ai: 'Le moteur d\'Asoma interroge chaque semaine cinq assistants IA sur une marque et note sa visibilité.',
+        design: 'CASA certifie des logements avec un moteur dont les critères et niveaux changent sans toucher au code.',
+        engineering: 'AliceTrader, construite de zéro, charge ses données 30\u00a0% plus vite depuis que j\'ai repensé son usage de l\'API.',
+        platform: 'Pipelines CI/CD et déploiements en conteneurs avec Docker chez Prex.',
+        security: 'Double authentification et sessions avec renouvellement de jetons sur une plateforme de trading.',
+        biotech: 'Là où j\'ai commencé\u00a0: à l\'UDLA, j\'ai automatisé en Python l\'analyse de données génomiques et protéomiques.',
       },
     },
     contact: {

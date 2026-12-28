@@ -1,0 +1,43 @@
+/* stylelint-disable */
+/*
+ * Going from the portfolio to a case study and back: the new page rises over
+ * the old one with the same curved edge as the sheets.
+ */
+@view-transition {
+  navigation: auto;
+  types: page;
+}
+
+html:active-view-transition-type(page)::view-transition-old(root) {
+  animation: page_sink 0.7s var(--ease-in-out) both;
+}
+
+html:active-view-transition-type(page)::view-transition-new(root) {
+  animation: page_rise 0.7s var(--ease-in-out) both;
+}
+
+@keyframes page_sink {
+  to {
+    transform: translateY(-8vh) scale(0.97);
+    filter: brightness(0.6);
+  }
+}
+
+@keyframes page_rise {
+  from {
+    clip-path: ellipse(75% 0% at 50% 100%);
+    transform: translateY(12vh);
+  }
+
+  to {
+    clip-path: ellipse(150% 200% at 50% 100%);
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:active-view-transition-type(page)::view-transition-old(root),
+  html:active-view-transition-type(page)::view-transition-new(root) {
+    animation: soft_fade 0.2s ease both;
+  }
+}

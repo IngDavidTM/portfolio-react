@@ -1,0 +1,146 @@
+/* stylelint-disable csstree/validator, no-descending-specificity */
+
+/*
+ * The walk: a 3D world drawn behind the hero. The canvas covers the whole
+ * panel so blocks can fly past it; `.trail_slot` is the part of the layout
+ * where the scene sits, and the only part that takes the pointer.
+ */
+.trail {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image:
+    linear-gradient(
+      transparent 2rem,
+      #000 6rem,
+      #000 calc(var(--floor, 46%) - 1.75rem),
+      transparent calc(var(--floor, 46%) + 1.5rem)
+    ),
+    linear-gradient(to left, rgba(0, 0, 0, var(--side)), #000 32%);
+  mask-composite: intersect;
+  transition: --side 0.6s ease;
+}
+
+@property --side {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+
+@media only screen and (min-width: 1124px) {
+  .trail.is-joined {
+    --side: 0;
+  }
+}
+
+.trail_canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* A drawing of the sheet he left; its slot may be a little taller or shorter */
+.trail_trace {
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+
+.trail .trail_canvas {
+  opacity: 0;
+}
+
+.trail.is-live .trail_canvas {
+  opacity: 1;
+  transition: opacity 0.7s ease;
+}
+
+/* A still of the first stop, until the scene is ready or where it cannot run */
+.trail_poster {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: calc(var(--floor, 48%) + 1rem);
+  object-fit: cover;
+  object-position: 42% 60%;
+  transition: opacity 0.5s ease 0.2s;
+}
+
+.trail.is-live .trail_poster {
+  opacity: 0;
+}
+
+.trail_slot,
+.walk_slot {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.trail_slot:active,
+.walk_slot:active {
+  cursor: grabbing;
+}
+
+.trail_slot {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 9rem;
+  margin-top: 3.5rem;
+  margin-inline: calc(var(--gutter) * -1);
+}
+
+/* Projects and about sheets on phones and tablets: he walks above their content */
+.walk_slot {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: 38svh;
+  margin-inline: calc(var(--bleed, 0rem) * -1);
+  mask-image: linear-gradient(#000 calc(100% - 2.25rem), transparent);
+}
+
+@media only screen and (min-width: 1124px), (max-height: 659px) {
+  .walk_slot {
+    display: none;
+  }
+}
+
+@media only screen and (max-width: 1123px) and (min-height: 660px) {
+  .works_stage {
+    justify-content: flex-start;
+    gap: clamp(0.75rem, 2svh, 1.5rem);
+    padding-bottom: 1.75rem;
+  }
+
+  .works_stage > :not(.walk_slot) {
+    flex: none;
+  }
+
+  .works_progress {
+    margin-top: auto;
+  }
+}
+
+/* The sheet has side padding here, and the world runs to the edges */
+.about_trail {
+  --bleed: 2rem;
+}
+
+.about_stage .about_trail {
+  margin-top: -2rem;
+}
+
+/* The smallest phones: tighten the hero so its links stay on screen */
+@media (max-width: 1123px) and (max-height: 720px) {
+  .main {
+    gap: 1.25rem;
+  }
+
+  .trail_slot {
+    min-height: 7rem;
+  }
+}

@@ -1,6 +1,20 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
 
+// The card leans towards the pointer, as if held from behind
+const tilt = (event) => {
+  if (event.pointerType !== 'mouse') return;
+  const card = event.currentTarget;
+  const box = card.getBoundingClientRect();
+  card.style.setProperty('--px', ((event.clientX - box.left) / box.width - 0.5).toFixed(3));
+  card.style.setProperty('--py', ((event.clientY - box.top) / box.height - 0.5).toFixed(3));
+};
+
+const settle = (event) => {
+  event.currentTarget.style.setProperty('--px', 0);
+  event.currentTarget.style.setProperty('--py', 0);
+};
+
 const WorkCard = (work) => {
   const {
     image, srcSet, title, tags, onOpen, onFocus,
@@ -10,6 +24,8 @@ const WorkCard = (work) => {
       type="button"
       className="work_card"
       onClick={onOpen}
+      onPointerMove={tilt}
+      onPointerLeave={settle}
       onFocus={(event) => {
         // Only keyboard focus should move the rail; a click opens the sheet instead
         if (event.currentTarget.matches(':focus-visible')) onFocus();
@@ -34,7 +50,7 @@ const WorkCard = (work) => {
       </span>
       <span className="work_card_meta">
         <span className="work_card_title">{title}</span>
-        <span className="work_card_go" aria-hidden="true">
+        <span className="btn_icon goes-out" aria-hidden="true">
           <FontAwesomeIcon icon={faArrowRight} />
         </span>
       </span>

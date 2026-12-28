@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import PropTypes from 'prop-types';
 import Main from './modules/Main';
 import Works from './modules/Works';
@@ -9,6 +10,7 @@ import StatusPage from './modules/StatusPage';
 import ErrorBoundary from './modules/ErrorBoundary';
 import { LanguageProvider } from './context/LanguageContext';
 import { routeFor } from './utils/route';
+import magnetic from './utils/magnetic';
 import './stylesheets/Motion.css';
 
 const Portfolio = () => (
@@ -28,6 +30,8 @@ const Portfolio = () => (
 const App = ({ language, path }) => {
   const pathname = path || (typeof window === 'undefined' ? '/' : window.location.pathname);
   const route = routeFor(pathname);
+
+  useEffect(magnetic, []);
 
   return (
     <LanguageProvider initial={language}>

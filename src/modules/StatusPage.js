@@ -23,7 +23,7 @@ const StatusPage = ({ kind, onRetry }) => {
   return (
     <div className="case">
       <header className="case_bar">
-        <a className="case_back" href={home}>
+        <a className="link goes-left case_back" href={home}>
           <FontAwesomeIcon icon={faArrowLeft} />
           <span>{t('status.home')}</span>
         </a>
@@ -37,11 +37,11 @@ const StatusPage = ({ kind, onRetry }) => {
           <p className="case_lede">{copy.text}</p>
           <div className="status_actions">
             {kind === 'error' ? (
-              <button type="button" className="case_visit btn_liquid" onClick={onRetry}>
+              <button type="button" className="btn is-primary goes-nowhere" onClick={onRetry}>
                 <span>{copy.retry}</span>
               </button>
             ) : null}
-            <a className={`case_visit btn_liquid${kind === 'error' ? ' is-ghost' : ''}`} href={home}>
+            <a className={`btn${kind === 'error' ? '' : ' is-primary'}`} href={home}>
               <span>{t('status.home')}</span>
               <FontAwesomeIcon icon={faArrowRight} />
             </a>
@@ -56,7 +56,7 @@ const StatusPage = ({ kind, onRetry }) => {
                 const project = projects.find((item) => item.id === caseStudies[slug].projectId);
                 return (
                   <li key={slug}>
-                    <a href={pathForLanguage(language, casePath(slug))}>
+                    <a className="tile" href={pathForLanguage(language, casePath(slug))}>
                       <strong>{project.title}</strong>
                       <span>{caseStudies[slug].headline[language]}</span>
                     </a>

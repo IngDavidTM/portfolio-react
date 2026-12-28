@@ -117,66 +117,6 @@ textarea {
   }
 }
 
-/*
- * Liquid fill (after whatsapp.com): a circle wider than the button waits
- * just below it and swells upward on hover, so the fill arrives with a
- * curved leading edge instead of a flat wipe. It sinks back on leave.
- */
-.btn_liquid {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  cursor: pointer;
-  transition: color 0.3s linear 0.12s, border-color 0.4s ease, scale 0.15s ease;
-}
-
-.btn_liquid::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  left: 50%;
-  width: max(100%, 11rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--fill, var(--shadow));
-  transform: translate(-50%, 4.5rem) scale(1);
-  transition: transform 0.9s cubic-bezier(0.66, 0, 0.34, 1);
-  pointer-events: none;
-}
-
-.btn_liquid:focus-visible {
-  color: var(--fill-ink, var(--primary-color));
-}
-
-.btn_liquid:focus-visible::after {
-  transform: translate(-50%, 0) scale(1.5);
-}
-
-/* Touch screens keep :hover after a tap, so only real pointers get it */
-@media (hover: hover) {
-  .btn_liquid:hover {
-    color: var(--fill-ink, var(--primary-color));
-  }
-
-  .btn_liquid:hover::after {
-    transform: translate(-50%, 0) scale(1.5);
-  }
-}
-
-.btn_liquid:active {
-  scale: 0.97;
-}
-
-.btn_liquid:disabled {
-  cursor: not-allowed;
-  color: inherit;
-}
-
-.btn_liquid:disabled::after {
-  transform: translate(-50%, 4.5rem);
-}
-
 @keyframes soft_fade {
   from {
     opacity: 0;
@@ -190,9 +130,5 @@ textarea {
 
   .color_photo {
     animation: none;
-  }
-
-  .btn_liquid::after {
-    transition-duration: 0.35s;
   }
 }

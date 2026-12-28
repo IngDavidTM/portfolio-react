@@ -3,19 +3,22 @@
 /*
  * Scroll-driven stack.
  * Every section is a sticky, full-height sheet. As the next sheet slides up,
- * the one underneath sinks back under a slate veil, the incoming sheet's top
- * corners flatten as it lands, and its content trails slightly behind it.
+ * the one underneath sinks back under a slate veil, the incoming sheet's edge
+ * arrives curved like the planet beside it and flattens as it lands, and its
+ * content trails slightly behind it.
  * The projects sheet pins and its rail travels sideways before the next
- * sheet arrives. Everything runs on CSS scroll timelines; no JS.
+ * sheet arrives, and the about sheet pins while its skill groups open in turn. Everything runs on CSS scroll timelines; no JS.
  *
  * Ranges are scroll offsets in viewport heights:
  *   --o  sheets before the photo (1 on mobile, where the hero is a sheet)
  *   --k  extra viewport heights the projects rail stays pinned
+ *   --m  extra viewport heights the about sheet stays pinned
  */
 
 :root {
   --o: 1;
   --k: 3.5;
+  --m: 2.2;
 }
 
 @media only screen and (min-width: 1124px) {
@@ -34,6 +37,7 @@
   .works,
   .works_stage,
   .about,
+  .about_stage,
   .contact {
     position: relative;
     height: auto;
@@ -41,7 +45,7 @@
   }
 
   .works_stage,
-  .about,
+  .about_stage,
   .contact {
     padding-block: 3.5rem;
   }
@@ -58,7 +62,7 @@
 .main::after,
 .photo::after,
 .works_stage::after,
-.about::after {
+.about_stage::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -73,16 +77,15 @@
     /* ---- Sheet geometry ---- */
     .photo,
     .works_stage,
-    .about,
+    .about_stage,
     .contact {
-      border-top-left-radius: 28px;
-      border-top-right-radius: 28px;
+      border-radius: 50% 50% 0 0 / 11svh 11svh 0 0;
     }
 
     .main,
     .photo,
     .works_stage,
-    .about {
+    .about_stage {
       transform-origin: 50% 35%;
     }
 
@@ -90,6 +93,12 @@
     .works {
       height: calc((1 + var(--k)) * 100svh);
       top: calc(var(--k) * -100svh);
+    }
+
+    /* About pins while its groups open one after another */
+    .about {
+      height: calc((1 + var(--m)) * 100svh);
+      top: calc(var(--m) * -100svh);
     }
 
     .works_viewport {
@@ -191,7 +200,7 @@
     }
 
     /* ---- About ---- */
-    .about {
+    .about_stage {
       animation-name: sheet_land, sheet_recede;
       animation-duration: auto;
       animation-timing-function: linear;
@@ -199,19 +208,20 @@
       animation-timeline: scroll(root block), scroll(root block);
       animation-range:
         calc((var(--o) + 1 + var(--k)) * 100svh) calc((var(--o) + 2 + var(--k)) * 100svh),
-        calc((var(--o) + 2 + var(--k)) * 100svh) calc((var(--o) + 3 + var(--k)) * 100svh);
+        calc((var(--o) + 2 + var(--k) + var(--m)) * 100svh)
+        calc((var(--o) + 3 + var(--k) + var(--m)) * 100svh);
     }
 
-    .about::after {
+    .about_stage::after {
       animation-name: sheet_veil;
       animation-duration: auto;
       animation-timing-function: linear;
       animation-fill-mode: both;
       animation-timeline: scroll(root block);
-      animation-range: calc((var(--o) + 2 + var(--k)) * 100svh) calc((var(--o) + 3 + var(--k)) * 100svh);
+      animation-range: calc((var(--o) + 2 + var(--k) + var(--m)) * 100svh) calc((var(--o) + 3 + var(--k) + var(--m)) * 100svh);
     }
 
-    .about > * {
+    .about_stage > * {
       animation-name: content_trail;
       animation-duration: auto;
       animation-timing-function: linear;
@@ -227,7 +237,7 @@
       animation-timing-function: linear;
       animation-fill-mode: both;
       animation-timeline: scroll(root block);
-      animation-range: calc((var(--o) + 2 + var(--k)) * 100svh) calc((var(--o) + 3 + var(--k)) * 100svh);
+      animation-range: calc((var(--o) + 2 + var(--k) + var(--m)) * 100svh) calc((var(--o) + 3 + var(--k) + var(--m)) * 100svh);
     }
 
     .contact > * {
@@ -236,7 +246,7 @@
       animation-timing-function: linear;
       animation-fill-mode: both;
       animation-timeline: scroll(root block);
-      animation-range: calc((var(--o) + 2 + var(--k)) * 100svh) calc((var(--o) + 3 + var(--k)) * 100svh);
+      animation-range: calc((var(--o) + 2 + var(--k) + var(--m)) * 100svh) calc((var(--o) + 3 + var(--k) + var(--m)) * 100svh);
     }
 
     @media only screen and (min-width: 1124px) {
@@ -274,7 +284,7 @@
       .nav_list .nav_about::after {
         animation-range:
           calc((1 + var(--k)) * 100svh) calc((2 + var(--k)) * 100svh),
-          calc((2 + var(--k)) * 100svh) calc((3 + var(--k)) * 100svh);
+          calc((2 + var(--k) + var(--m)) * 100svh) calc((3 + var(--k) + var(--m)) * 100svh);
       }
 
       .nav_list .nav_contact::after {
@@ -283,7 +293,7 @@
         animation-timing-function: linear;
         animation-fill-mode: both;
         animation-timeline: scroll(root block);
-        animation-range: calc((2 + var(--k)) * 100svh) calc((3 + var(--k)) * 100svh);
+        animation-range: calc((2 + var(--k) + var(--m)) * 100svh) calc((3 + var(--k) + var(--m)) * 100svh);
       }
     }
   }
@@ -302,14 +312,13 @@
 }
 
 @keyframes sheet_land {
-  from {
-    border-top-left-radius: 28px;
-    border-top-right-radius: 28px;
+  from,
+  25% {
+    border-radius: 50% 50% 0 0 / 11svh 11svh 0 0;
   }
 
   to {
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
+    border-radius: 50% 50% 0 0 / 0 0 0 0;
   }
 }
 

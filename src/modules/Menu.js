@@ -1,108 +1,68 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faTimes } from '@fortawesome/free-solid-svg-icons';
+import { useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
 import { useTranslation } from '../context/LanguageContext';
+import profile from '../data/profile';
 import '../stylesheets/Menu.css';
 
-const Menu = ({ goTo, setMenu }) => {
+const SECTIONS = ['works', 'about', 'contact'];
+
+// Phone navigation: a sheet that comes down with a curved edge. It stays in
+// the page while closed so it can also leave with an animation.
+const Menu = ({
+  open, onClose, goTo, resumeHref,
+}) => {
   const { t } = useTranslation();
   const navCopy = t('nav');
-  const menuCopy = t('menu');
+  const first = useRef(null);
 
-  const handleKeyDown = (event) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      setMenu(false);
-    }
-  };
+  useEffect(() => {
+    if (!open) return undefined;
+    // Focus waits for the sheet to become visible
+    const focus = setTimeout(() => first.current?.focus({ preventScroll: true }), 60);
+    const onKey = (event) => { if (event.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      clearTimeout(focus);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [open, onClose]);
 
   return (
-    <>
-      {/* Overlay con glassmorphism */}
-      <div
-        className="menu_overlay"
-        onClick={() => setMenu(false)}
-        onKeyDown={handleKeyDown}
-        role="button"
-        tabIndex={0}
-        aria-label={menuCopy.closeAria}
-      />
-
-      {/* Menú con diseño elegante */}
-      <nav className="nav_menu">
-        <div className="menu_header">
-          <div className="menu_brand">
-            <h2>{menuCopy.title}</h2>
-            <p>{menuCopy.subtitle}</p>
-          </div>
-          <button
-            type="button"
-            aria-label={menuCopy.closeAria}
-            className="close_btn"
-            onClick={() => setMenu(false)}
-          >
-            <FontAwesomeIcon icon={faTimes} />
-          </button>
-        </div>
-
-        <ul className="nav_list_menu">
-          <li className="nav_item">
-            <button
-              type="button"
-              className="nav_link"
-              onClick={() => {
-                goTo('works');
-              }}
-            >
-              <span className="nav_number">01</span>
-              <span className="nav_text">{navCopy.works}</span>
-            </button>
-          </li>
-          <li className="nav_item">
-            <button
-              type="button"
-              className="nav_link"
-              onClick={() => {
-                goTo('about');
-              }}
-            >
-              <span className="nav_number">02</span>
-              <span className="nav_text">{navCopy.about}</span>
-            </button>
-          </li>
-          <li className="nav_item">
-            <button
-              type="button"
-              className="nav_link"
-              onClick={() => {
-                goTo('contact');
-              }}
-            >
-              <span className="nav_number">03</span>
-              <span className="nav_text">{navCopy.contact}</span>
-            </button>
+    <div className={`menu${open ? ' is-open' : ''}`} id="menu" aria-hidden={!open}>
+      <button type="button" className="menu_veil" aria-label={t('menu.closeAria')} tabIndex={-1} onClick={onClose} />
+      <div className="menu_sheet">
+        <ul className="menu_sections">
+          {SECTIONS.map((id, index) => (
+            <li key={id} style={{ '--i': index }}>
+              <button type="button" ref={index === 0 ? first : undefined} onClick={() => goTo(id)}>
+                <span>{navCopy[id]}</span>
+                <FontAwesomeIcon icon={faArrowRight} />
+              </button>
+            </li>
+          ))}
+        </ul>
+        <ul className="menu_links">
+          {profile.links.map((link) => (
+            <li key={link.label}>
+              <a className="link" href={link.href} target="_blank" rel="noreferrer">{link.label}</a>
+            </li>
+          ))}
+          <li>
+            <a className="link" href={resumeHref} target="_blank" rel="noreferrer">{t('main.social.resumeLink')}</a>
           </li>
         </ul>
-
-        <div className="menu_footer">
-          <p>{menuCopy.ready}</p>
-          <button
-            type="button"
-            className="menu_cta"
-            onClick={() => {
-              goTo('contact');
-            }}
-          >
-            {menuCopy.ctaLabel}
-          </button>
-        </div>
-      </nav>
-    </>
+      </div>
+    </div>
   );
 };
 
 Menu.propTypes = {
+  open: PropTypes.bool.isRequired,
+  onClose: PropTypes.func.isRequired,
   goTo: PropTypes.func.isRequired,
-  setMenu: PropTypes.func.isRequired,
+  resumeHref: PropTypes.string.isRequired,
 };
 
 export default Menu;

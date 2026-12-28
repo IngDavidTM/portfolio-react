@@ -23,19 +23,7 @@
 }
 
 .case_back {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
   color: var(--primary-color);
-  font-weight: 600;
-  text-decoration: none;
-  transition: gap 0.4s var(--ease-out);
-}
-
-@media (hover: hover) {
-  .case_back:hover {
-    gap: 0.9rem;
-  }
 }
 
 .case_sheet {
@@ -65,11 +53,8 @@
 }
 
 .case_kicker {
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(42, 49, 50, 0.6);
+  font-weight: 600;
+  color: rgba(42, 49, 50, 0.68);
 }
 
 .case h1 {
@@ -104,11 +89,9 @@
 }
 
 .case_facts dt {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(42, 49, 50, 0.55);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: rgba(42, 49, 50, 0.68);
 }
 
 .case_facts dd {
@@ -116,22 +99,9 @@
   line-height: 1.5;
 }
 
-.case_visit,
-.case_cta_link {
-  --fill: var(--shadow);
-  --fill-ink: var(--primary-color);
-
+.case_intro .btn,
+.case_cta .btn {
   justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.95rem 1.5rem;
-  border-radius: 999px;
-  border: 1.5px solid var(--shadow);
-  background: rgb(var(--mist));
-  color: var(--shadow);
-  font-weight: 650;
-  text-decoration: none;
 }
 
 /* ---- Screenshot ---- */
@@ -184,13 +154,10 @@
 
 /* ---- Sections ---- */
 .case h2 {
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  font-stretch: 100%;
-  color: rgba(42, 49, 50, 0.6);
-  margin-bottom: 1.1rem;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
 }
 
 .case_results ul {
@@ -278,24 +245,21 @@
 }
 
 .case_next {
-  display: grid;
+  --back: var(--shadow);
+  --colour: var(--primary-color);
+  --fill: rgb(var(--mist));
+  --fill-colour: var(--shadow);
+
   grid-template-columns: 1fr auto;
   align-items: center;
   column-gap: 1rem;
   padding: 1.25rem 1.4rem;
-  border-radius: 18px;
-  background: var(--shadow);
-  color: var(--primary-color);
-  text-decoration: none;
 }
 
 .case_next span {
   grid-column: 1;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgb(var(--mist));
+  font-size: 0.9rem;
+  opacity: 0.8;
 }
 
 .case_next strong {
@@ -306,13 +270,6 @@
 .case_next svg {
   grid-column: 2;
   grid-row: 1 / span 2;
-  transition: transform 0.45s var(--ease-out);
-}
-
-@media (hover: hover) {
-  .case_next:hover svg {
-    transform: translateX(6px);
-  }
 }
 
 /* ---- Status pages (404, error) ---- */
@@ -336,16 +293,6 @@
   gap: 0.6rem;
 }
 
-.case_visit.is-ghost {
-  background: transparent;
-}
-
-.status_actions button {
-  font: inherit;
-  font-weight: 650;
-  cursor: pointer;
-}
-
 .status_links {
   list-style: none;
   display: grid;
@@ -354,28 +301,16 @@
 }
 
 .status_links a {
-  display: grid;
   gap: 0.3rem;
+  align-content: start;
   height: 100%;
   padding: 1rem 1.15rem;
-  border-radius: 16px;
-  background: rgba(var(--mist), 0.18);
-  color: var(--shadow);
-  text-decoration: none;
-  transition: background-color 0.3s ease, translate 0.4s var(--ease-out);
 }
 
 .status_links span {
   font-size: 0.9rem;
   line-height: 1.4;
-  color: rgba(42, 49, 50, 0.75);
-}
-
-@media (hover: hover) {
-  .status_links a:hover {
-    background: rgba(var(--mist), 0.32);
-    translate: 0 -2px;
-  }
+  opacity: 0.8;
 }
 
 @media only screen and (min-width: 900px) {

@@ -2,6 +2,12 @@
 // when the page has scrolled by the sum of the heights before it.
 const DESKTOP = '(min-width: 1124px)';
 
+// Glides there, or jumps for people who asked for less motion
+export const scrollToTop = (top) => {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top, behavior: reduced ? 'instant' : 'smooth' });
+};
+
 export const sectionTop = (id) => {
   const section = document.getElementById(id);
   if (!section) return null;
@@ -25,7 +31,7 @@ export const sectionTop = (id) => {
 export const scrollToSection = (id) => {
   const top = sectionTop(id);
   if (top === null) return;
-  window.scrollTo({ top, behavior: 'smooth' });
+  scrollToTop(top);
 };
 
 // Inside the pinned projects rail, card `index` is centred after
@@ -40,5 +46,5 @@ export const scrollToProject = (index, count) => {
   // with the iOS Safari toolbars
   const extra = works.offsetHeight - stage.offsetHeight;
   if (extra <= 0) return;
-  window.scrollTo({ top: top + (extra * index) / (count - 1), behavior: 'smooth' });
+  scrollToTop(top + (extra * index) / (count - 1));
 };

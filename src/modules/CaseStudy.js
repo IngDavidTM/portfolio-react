@@ -34,7 +34,7 @@ const CaseStudy = ({ slug }) => {
   return (
     <div className="case">
       <header className="case_bar">
-        <a className="case_back" href={`${home}#works`}>
+        <a className="link goes-left case_back" href={`${home}#works`}>
           <FontAwesomeIcon icon={faArrowLeft} />
           <span>{copy.back}</span>
         </a>
@@ -61,7 +61,7 @@ const CaseStudy = ({ slug }) => {
             </div>
           </dl>
 
-          <a className="case_visit btn_liquid" href={project.live} target="_blank" rel="noreferrer">
+          <a className="btn is-primary goes-out" href={project.live} target="_blank" rel="noreferrer">
             <span>{copy.visit}</span>
             <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
           </a>
@@ -115,12 +115,12 @@ const CaseStudy = ({ slug }) => {
         <footer className="case_footer">
           <div className="case_cta">
             <p>{copy.cta}</p>
-            <a className="case_cta_link btn_liquid" href={`${home}#contact`}>
+            <a className="btn is-primary" href={`${home}#contact`}>
               <span>{copy.ctaButton}</span>
               <FontAwesomeIcon icon={faArrowRight} />
             </a>
           </div>
-          <a className="case_next" href={pathForLanguage(language, casePath(nextSlug))}>
+          <a className="tile case_next" href={pathForLanguage(language, casePath(nextSlug))}>
             <span>{copy.next}</span>
             <strong>{nextProject.title}</strong>
             <FontAwesomeIcon icon={faArrowRight} />

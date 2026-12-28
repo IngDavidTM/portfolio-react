@@ -1,0 +1,271 @@
+/* stylelint-disable csstree/validator, no-descending-specificity */
+
+/*
+ * Every control on the site is one of these, and they all behave alike:
+ *
+ *   .btn       pill with text; .is-primary is the filled one, one per view
+ *   .btn_icon  round, icon only
+ *   .tile      a whole block that is a link
+ *   .link      text with a line under it
+ *
+ * Hover and keyboard focus: a circle waiting below swells up and fills the
+ * shape (after whatsapp.com), and the icon moves the way it points. Press:
+ * it gives a little. With a mouse, .btn and .btn_icon also lean towards the
+ * pointer (utils/magnetic.js). .link draws its line across.
+ */
+.btn,
+.btn_icon,
+.tile {
+  --colour: var(--shadow);
+  --back: transparent;
+  --line: var(--shadow);
+  --fill: var(--shadow);
+  --fill-colour: var(--primary-color);
+  --below: 4.5rem;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1.5px solid var(--line);
+  background: var(--back);
+  color: var(--colour);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 0.3s linear 0.12s,
+    border-color 0.4s ease,
+    opacity 0.3s ease,
+    scale 0.2s var(--ease-out);
+}
+
+.on-dark {
+  --colour: rgb(var(--mist));
+  --line: rgb(var(--mist));
+  --fill: rgb(var(--mist));
+  --fill-colour: var(--shadow);
+}
+
+.is-primary {
+  --back: rgb(var(--mist));
+  --line: rgb(var(--mist));
+}
+
+.on-dark.is-primary {
+  --colour: var(--shadow);
+  --fill: var(--primary-color);
+}
+
+.btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 3.25rem;
+  padding: 0.5rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 650;
+}
+
+.btn_icon {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 0.95rem;
+}
+
+.tile {
+  --back: rgba(var(--mist), 0.2);
+  --line: transparent;
+  --below: 105%;
+
+  display: grid;
+  border-radius: 18px;
+}
+
+/* The fill */
+.btn::after,
+.btn_icon::after,
+.tile::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 50%;
+  width: max(100%, 11rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--fill);
+  transform: translate(-50%, var(--below));
+  transition: transform 0.75s cubic-bezier(0.66, 0, 0.34, 1);
+  pointer-events: none;
+}
+
+.btn > *,
+.btn_icon > *,
+.tile > * {
+  transition: translate 0.5s var(--ease-out), color 0.3s linear 0.12s;
+}
+
+.btn:focus-visible,
+.btn_icon:focus-visible,
+.tile:focus-visible {
+  color: var(--fill-colour);
+  border-color: var(--fill);
+}
+
+.btn:focus-visible::after,
+.btn_icon:focus-visible::after,
+.tile:focus-visible::after {
+  transform: translate(-50%, 0) scale(1.5);
+}
+
+.btn:focus-visible svg,
+.btn_icon:focus-visible svg,
+.tile:focus-visible svg {
+  translate: var(--nudge, 4px 0);
+}
+
+/* Which way the icon points */
+.goes-left {
+  --nudge: -4px 0;
+}
+
+.goes-out {
+  --nudge: 2px -2px;
+}
+
+.goes-nowhere {
+  --nudge: 0 0;
+}
+
+/* Touch screens keep :hover after a tap, so only real pointers get it */
+@media (hover: hover) {
+  .btn:hover,
+  .btn_icon:hover,
+  .tile:hover,
+  .work_card:hover .btn_icon {
+    color: var(--fill-colour);
+    border-color: var(--fill);
+  }
+
+  .btn:hover::after,
+  .btn_icon:hover::after,
+  .tile:hover::after,
+  .work_card:hover .btn_icon::after {
+    transform: translate(-50%, 0) scale(1.5);
+  }
+
+  .btn:hover svg,
+  .btn_icon:hover svg,
+  .tile:hover svg,
+  .work_card:hover .btn_icon svg {
+    translate: var(--nudge, 4px 0);
+  }
+}
+
+.btn:active,
+.btn_icon:active {
+  scale: 0.95;
+}
+
+.tile:active {
+  scale: 0.985;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  color: var(--colour);
+  border-color: var(--line);
+  cursor: progress;
+}
+
+.btn:disabled::after {
+  transform: translate(-50%, var(--below));
+}
+
+/* ---- Text links ---- */
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.2s var(--ease-out);
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 calc(50% - 0.95em);
+  height: 1.5px;
+  border-radius: 1.5px;
+  background: currentColor;
+  opacity: 0.5;
+  transform: scaleX(0.25);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease-out), opacity 0.45s var(--ease-out);
+}
+
+.link svg {
+  font-size: 0.85em;
+  transition: translate 0.5s var(--ease-out);
+}
+
+.link:focus-visible::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.link:active {
+  scale: 0.97;
+}
+
+/* Fingers need more room than a mouse */
+@media (pointer: coarse) {
+  .link {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+  }
+}
+
+@media (hover: hover) {
+  .link:hover::after {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  .link:hover svg {
+    translate: var(--nudge, 4px 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn::after,
+  .btn_icon::after,
+  .tile::after,
+  .link::after {
+    transition-duration: 0.2s;
+  }
+
+  .btn > *,
+  .btn_icon > *,
+  .tile > *,
+  .link svg {
+    translate: none !important;
+  }
+}

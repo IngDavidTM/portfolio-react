@@ -1,5 +1,6 @@
 // Grouped the way the work is done: AI first, then how solutions are
-// shaped, built, run and kept safe.
+// shaped, built, run and kept safe, and last the field it all started in.
+// Each group has its own landmark on the walk (scene/topics.js, same order).
 const skillGroups = [
   {
     key: 'ai',
@@ -35,6 +36,10 @@ const skillGroups = [
       'OWASP Top 10', 'Secure code review', 'Auth & access control',
       'Threat modeling', 'Linux hardening',
     ],
+  },
+  {
+    key: 'biotech',
+    items: ['Genomics', 'Proteomics', 'Bioinformatics', 'Statistics', 'R'],
   },
 ];
 

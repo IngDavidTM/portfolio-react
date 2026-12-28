@@ -3,6 +3,8 @@ import ReactDOM from 'react-dom/client';
 import { config } from '@fortawesome/fontawesome-svg-core';
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import './index.css';
+import './stylesheets/Buttons.css';
+import './stylesheets/PageTransition.css';
 import App from './App';
 
 // Icon CSS ships in the bundle, so prerendered icons are sized before JS runs

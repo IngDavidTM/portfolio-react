@@ -1,5 +1,8 @@
 import { useState } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
 import { useTranslation } from '../context/LanguageContext';
+import trail from '../scene/trail';
 import '../stylesheets/Contact.css';
 
 // Same limits the mail API enforces
@@ -104,6 +107,7 @@ const Contact = () => {
 
       if (response.ok) {
         setShowSuccessMessage(true);
+        trail.call('celebrate');
         setTimeout(() => setShowSuccessMessage(false), 4000);
         setFormData({
           name: '',
@@ -200,19 +204,16 @@ const Contact = () => {
             />
           </label>
         </div>
-        {isSending ? (
-          <button type="submit" className="btn_liquid" disabled>
-            {contactCopy.sending}
-          </button>
-        ) : (
-          <button type="submit" className="btn_liquid">{contactCopy.submit}</button>
-        )}
+        <button type="submit" className="btn is-primary" disabled={isSending}>
+          <span>{isSending ? contactCopy.sending : contactCopy.submit}</span>
+          <FontAwesomeIcon icon={faArrowRight} />
+        </button>
       </form>
       {showSuccessMessage && (
-        <p className="success-message">{contactCopy.success}</p>
+        <p className="success-message" role="status">{contactCopy.success}</p>
       )}
       {showErrorMessage && (
-        <p className="error-message">{contactCopy.error}</p>
+        <p className="error-message" role="alert">{contactCopy.error}</p>
       )}
     </section>
   );

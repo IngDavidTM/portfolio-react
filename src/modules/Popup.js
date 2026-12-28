@@ -102,14 +102,14 @@ const Popup = ({
       >
         <header className="sheet_bar">
           <div className="sheet_pager">
-            <button type="button" className="sheet_icon" onClick={onPrev} aria-label={popupCopy.prev}>
+            <button type="button" className="btn_icon goes-left" onClick={onPrev} aria-label={popupCopy.prev}>
               <FontAwesomeIcon icon={faArrowLeft} />
             </button>
             <span className="sheet_counter">
               {String(index + 1).padStart(2, '0')}
               <span>{` / ${String(count).padStart(2, '0')}`}</span>
             </span>
-            <button type="button" className="sheet_icon" onClick={onNext} aria-label={popupCopy.next}>
+            <button type="button" className="btn_icon" onClick={onNext} aria-label={popupCopy.next}>
               <FontAwesomeIcon icon={faArrowRight} />
             </button>
           </div>
@@ -117,7 +117,7 @@ const Popup = ({
           <button
             ref={closeRef}
             type="button"
-            className="sheet_icon"
+            className="btn_icon goes-nowhere"
             aria-label={popupCopy.closeAria}
             onClick={close}
           >
@@ -153,17 +153,17 @@ const Popup = ({
             </ul>
             <div className="sheet_actions">
               {caseHref ? (
-                <a href={caseHref} className="sheet_action btn_liquid">
+                <a href={caseHref} className="btn is-primary">
                   <span>{t('case.read')}</span>
                   <FontAwesomeIcon icon={faArrowRight} />
                 </a>
               ) : null}
-              <a href={live} className={`sheet_action btn_liquid${caseHref ? ' is-ghost' : ''}`} target="_blank" rel="noreferrer">
+              <a href={live} className={`btn goes-out${caseHref ? '' : ' is-primary'}`} target="_blank" rel="noreferrer">
                 <span>{popupCopy.visit}</span>
                 <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
               </a>
               {github ? (
-                <a href={github} className="sheet_action is-ghost btn_liquid" target="_blank" rel="noreferrer">
+                <a href={github} className="btn goes-nowhere" target="_blank" rel="noreferrer">
                   <FontAwesomeIcon icon={faGithub} />
                   <span>{popupCopy.code}</span>
                 </a>

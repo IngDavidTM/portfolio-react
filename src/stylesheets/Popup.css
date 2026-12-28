@@ -131,34 +131,6 @@
   font-weight: 500;
 }
 
-.sheet_icon {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border: none;
-  border-radius: 50%;
-  background: rgba(var(--mist), 0.2);
-  color: var(--shadow);
-  font-size: 0.95rem;
-  cursor: pointer;
-  transition: background-color 0.25s ease, scale 0.15s ease;
-}
-
-.sheet_icon:focus-visible {
-  background: rgba(var(--mist), 0.4);
-}
-
-@media (hover: hover) {
-  .sheet_icon:hover {
-    background: rgba(var(--mist), 0.4);
-  }
-}
-
-.sheet_icon:active {
-  scale: 0.92;
-}
-
 /* ---- Body ---- */
 .sheet_body {
   flex: 1 1 auto;
@@ -283,26 +255,6 @@
   flex-wrap: wrap;
   gap: 0.6rem;
   margin-top: 0.5rem;
-}
-
-.sheet_action {
-  --fill: var(--shadow);
-  --fill-ink: var(--primary-color);
-
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.95rem 1.5rem;
-  border-radius: 999px;
-  border: 1.5px solid var(--shadow);
-  background: rgb(var(--mist));
-  color: var(--shadow);
-  font-weight: 650;
-  text-decoration: none;
-}
-
-.sheet_action.is-ghost {
-  background: transparent;
 }
 
 @media only screen and (min-width: 900px) {

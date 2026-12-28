@@ -9,7 +9,7 @@
   flex-direction: column;
   padding: 0 2rem;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
   gap: 1rem;
   color: var(--shadow);
 }
@@ -48,9 +48,9 @@
 .contact-form textarea {
   font-size: 1rem;
   font-weight: 400;
-  padding: 0.8rem 0.9rem;
+  padding: 0.85rem 1.1rem;
   border: 1px solid transparent;
-  border-radius: 5px;
+  border-radius: 14px;
   background-color: #fff;
   width: 100%;
   margin-top: 0.4rem;
@@ -69,34 +69,8 @@
   color: rgba(42, 49, 50, 0.6);
 }
 
-.contact-form button[type="submit"] {
-  --fill: var(--shadow);
-  --fill-ink: var(--primary-color);
-
-  border: 1.5px solid var(--shadow);
-  color: var(--shadow);
-  font: inherit;
-  font-weight: 600;
+.contact-form .btn {
   align-self: flex-start;
-  padding: 0.95rem 1.5rem;
-  border-radius: 999px;
-  background: none;
-}
-
-/* Match the liquid fill's ink; this selector outranks .btn_liquid:hover */
-.contact-form button[type="submit"]:focus-visible {
-  color: var(--fill-ink);
-}
-
-@media (hover: hover) {
-  .contact-form button[type="submit"]:hover:not(:disabled) {
-    color: var(--fill-ink);
-  }
-}
-
-.contact-form button[type="submit"]:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
 }
 
 .contact-form input:focus,

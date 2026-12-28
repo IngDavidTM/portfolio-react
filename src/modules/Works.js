@@ -1,5 +1,7 @@
 import '../stylesheets/Works.css';
 import { useEffect, useState } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
 import WorkCard from './WorkCard';
 import data from '../data/projects';
 import Popup from './Popup';
@@ -35,6 +37,8 @@ const Works = () => {
     <>
       <section className="works" id="works">
         <div className="works_stage">
+          {/* On phones the walk continues here once the hero is covered */}
+          <div className="walk_slot works_trail" aria-hidden="true" />
           <div className="works_header">
             <h2>{worksCopy.title}</h2>
             <span className="works_count">{String(count).padStart(2, '0')}</span>
@@ -53,9 +57,9 @@ const Works = () => {
                     onFocus={() => scrollToProject(index, count)}
                   />
                   {caseHref(work) && (
-                    <a className="work_card_case" href={caseHref(work)}>
-                      {t('case.read')}
-                      <span aria-hidden="true"> →</span>
+                    <a className="link work_card_case" href={caseHref(work)}>
+                      <span>{t('case.read')}</span>
+                      <FontAwesomeIcon icon={faArrowRight} />
                     </a>
                   )}
                 </li>

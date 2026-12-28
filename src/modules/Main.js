@@ -1,10 +1,13 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faBurger, faArrowRight } from '@fortawesome/free-solid-svg-icons';
-import { useEffect, useState } from 'react';
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import {
+  useCallback, useEffect, useRef, useState,
+} from 'react';
 import { useTranslation } from '../context/LanguageContext';
 import LanguageSwitch from './LanguageSwitch';
 import '../stylesheets/Main.css';
 import Menu from './Menu';
+import Trail from './Trail';
 import { scrollToSection } from '../utils/scroll';
 import profile from '../data/profile';
 
@@ -39,21 +42,31 @@ const Main = () => {
     };
   }, []);
 
+  // Closing without choosing gives the focus back to the button that opened it
+  const toggle = useRef(null);
+  const closeMenu = useCallback(() => {
+    setMenu(false);
+    toggle.current?.focus({ preventScroll: true });
+  }, []);
   const goTo = (id) => {
     scrollToSection(id);
     setMenu(false);
   };
+
   return (
     <>
       <nav className={navHidden && !menu ? 'is-hidden' : undefined}>
         <div className="nav_controls">
           <button
+            ref={toggle}
             type="button"
-            aria-label={navCopy.openMenu}
-            className="button nav_icon"
-            onClick={() => { setMenu(!menu); }}
+            aria-label={menu ? t('menu.closeAria') : navCopy.openMenu}
+            aria-expanded={menu}
+            aria-controls="menu"
+            className="btn_icon is-primary on-dark nav_toggle"
+            onClick={() => setMenu(!menu)}
           >
-            <FontAwesomeIcon icon={faBurger} className="nav_icon" />
+            <span className="nav_bars" aria-hidden="true" />
           </button>
           <LanguageSwitch />
         </div>
@@ -63,35 +76,37 @@ const Main = () => {
           <li><button type="button" className="nav_contact" onClick={() => goTo('contact')}>{navCopy.contact}</button></li>
         </ul>
       </nav>
-      {menu && <Menu goTo={goTo} setMenu={setMenu} />}
+      <Menu open={menu} onClose={closeMenu} goTo={goTo} resumeHref={resumeHref} />
       <section className="main">
-        <p />
+        <Trail />
+        <div className="trail_slot" aria-hidden="true" />
         <header>
           <h1>
             <span className="line"><span>{mainCopy.headline.line1}</span></span>
             <span className="line line_soft"><span>{mainCopy.headline.line2}</span></span>
           </h1>
           <p className="main_lede">{mainCopy.description}</p>
+        </header>
+        <div className="main_footer">
           <a
             href="#contact"
-            className="main_cta btn_liquid"
+            className="btn is-primary on-dark"
             onClick={(event) => { event.preventDefault(); goTo('contact'); }}
           >
             <span>{mainCopy.cta}</span>
             <FontAwesomeIcon icon={faArrowRight} />
           </a>
-        </header>
-        <ul className="main_footer">
-          {links.map((link) => (
-            <li key={link.label}>
-              <a href={link.href} target="_blank" rel="noreferrer">{link.label}</a>
+          <ul className="main_links">
+            {links.map((link) => (
+              <li key={link.label}>
+                <a className="link" href={link.href} target="_blank" rel="noreferrer">{link.label}</a>
+              </li>
+            ))}
+            <li>
+              <a className="link" href={resumeHref} target="_blank" rel="noreferrer">{mainCopy.social.resumeLink}</a>
             </li>
-          ))}
-          <li>
-            <a href={resumeHref} target="_blank" rel="noreferrer">{mainCopy.social.resumeLink}</a>
-          </li>
-        </ul>
-        <p />
+          </ul>
+        </div>
       </section>
 
     </>
